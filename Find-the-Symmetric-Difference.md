@@ -56,6 +56,9 @@ function sym(args) {
 
 sym([3, 3, 3, 2, 5], [2, 1, 5, 7], [3, 4, 6, 6], [1, 2, 3]);
 ```
+It seems like there are some duplicating codes in Version 1. 
+Let's simplify it.
+
 <br><br>
 
 ### Version 2
@@ -103,6 +106,10 @@ function sym(args) {
 
 sym([3, 3, 3, 2, 5], [2, 1, 5, 7], [3, 4, 6, 6], [1, 2, 3]);
 ```
+
+Guess we can simplify even more from Version 2. 
+
+
 <br><br>
 
 ### Version 3
