@@ -6,11 +6,16 @@ Given two sets (for example set A = {1, 2, 3} and set B = {2, 3, 4}), the mathem
 
 ## Approach
 
-<br><br>
+First, we need something like, 'comparing each argument'. <br>
+The best practice of this is using 'Reduce'
+
+[What is Reduce?](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce)
+
+We are going to loop each array and pick whatever that is **NOT** included. 
 
 
 ## Answer (Spoiler Alert!)
-<br><br><br>
+
 
 ### Version 1
 ```
