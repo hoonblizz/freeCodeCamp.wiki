@@ -15,7 +15,7 @@ We are going to loop each array and pick whatever that is **NOT** included.
 
 
 ## Answer (Spoiler Alert!)
-
+![](https://github.com/hoonblizz/freeCodeCampQuestions/blob/master/warning.gif)
 
 ### Version 1
 ```
