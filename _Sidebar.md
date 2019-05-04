@@ -1,4 +1,5 @@
 ## Intro
-1. 1
-2. 2
-3. 3
+* Index
+
+## Coding Interview Prep 
+* Find the Symmetric Difference
