@@ -3,8 +3,9 @@ Compare and update the inventory stored in a 2D array against a second 2D array 
 
 ## Approach
 
+Not ready yet.
 
 ## Answer (Spoil Alert!!)
-
+![](https://github.com/hoonblizz/freeCodeCampQuestions/blob/master/warning.gif)
 
 
