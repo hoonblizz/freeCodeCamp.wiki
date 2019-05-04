@@ -8,7 +8,8 @@ For example, aab should return 2 because it has 6 total permutations (aab, aab, 
 
 ## Approach
 
-Will be explained later
+First, we need an array of permutation which refers to all possible combinations of elements. <br>
+
 
 
 ## Answer (Spoil Alert!!)
