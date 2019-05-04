@@ -22,6 +22,9 @@ In this sense, the result of this will be, <br>
 
 <br>
 
+When it's done, sort in alphabetic order. 
+<br>
+
 ## Answer (Spoil Alert!!)
 ![](https://github.com/hoonblizz/freeCodeCampQuestions/blob/master/warning.gif)
 
