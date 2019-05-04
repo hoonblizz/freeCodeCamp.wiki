@@ -11,7 +11,29 @@ The best practice of this is using 'Reduce'
 
 [What is Reduce?](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce)
 
-We are going to loop each array and pick whatever that is **NOT** included. 
+Long story short, what 'reduce' does is... 
+Let A, B, C, D be Arrays. In the following example function, 
+
+```Z = [A, B, C, D].reduce((arg1, arg2) => { return something });```
+
+reduce occurs like, <br>
+
+X = Return of A (as arg1) and B (as arg2) <br>
+Y = Return of X (as arg1) and C (as arg2) <br>
+Z = Return of Y (as arg1) and D (as arg2) <br>
+
+<br>
+
+We are going to loop each array and pick whatever that is **NOT** included. <br>
+
+What does it mean? <br>
+for example, if we have <br>
+```[ [1,2,3], [2,3,4], [3,4,5] ]```
+
+Reduce will start comparing [1,2,3] and [2,3,4]. <br>
+We are picking whatever that is not included so it will return [1,4]. <br>
+Then reduce will compare [1,4] and [3,4,5] which will return [1,3,5]. <br>
+
 
 
 ## Answer (Spoiler Alert!)
