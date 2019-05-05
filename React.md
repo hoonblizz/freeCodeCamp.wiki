@@ -227,4 +227,162 @@ class ParentComponent extends React.Component {
   }
 };
 ```
+<br>
+
+## [10. Use React to Render Nested Components](#react-10)
+Component composition is one of React's powerful features.
+
+### Question
+There are two functional components defined in the code editor, called `TypesOfFruit` and `Fruits`. Take the `TypesOfFruit` component and compose it, or nest it, within the `Fruits` component. Then take the `Fruits` component and nest it within the `TypesOfFood` component. The result should be a child component, nested within a parent component, which is nested within a parent component of its own!
+
+### Answer
+```
+const TypesOfFruit = () => {
+  return (
+    <div>
+      <h2>Fruits:</h2>
+      <ul>
+        <li>Apples</li>
+        <li>Blueberries</li>
+        <li>Strawberries</li>
+        <li>Bananas</li>
+      </ul>
+    </div>
+  );
+};
+
+const Fruits = () => {
+  return (
+    <div>
+      { /* change code below this line */ }
+      <TypesOfFruit />
+      { /* change code above this line */ }
+    </div>
+  );
+};
+
+class TypesOfFood extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+
+  render() {
+    return (
+      <div>
+        <h1>Types of Food:</h1>
+        { /* change code below this line */ }
+        <Fruits />
+        { /* change code above this line */ }
+      </div>
+    );
+  }
+};
+```
+<br>
+
+## [11. Compose React Components](#react-11)
+You can render JSX elements, stateless functional components, and ES6 class components within other components.
+
+### Question
+In the code editor, the `TypesOfFood` component is already rendering a component called `Vegetables`. Also, there is the `Fruits` component from the last challenge. <br>
+Nest two components inside of `Fruits` — first `NonCitrus`, and then `Citrus`. Both of these components are provided for you in the background. Next, nest the `Fruits` class component into the `TypesOfFood` component, below the `h1` header and above `Vegetables`. The result should be a series of nested components, which uses two different component types.
+
+### Answer
+```
+class Fruits extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+  render() {
+    return (
+      <div>
+        <h2>Fruits:</h2>
+        { /* change code below this line */ }
+        <NonCitrus />
+        <Citrus />
+        { /* change code above this line */ }
+      </div>
+    );
+  }
+};
+
+class TypesOfFood extends React.Component {
+  constructor(props) {
+     super(props);
+  }
+  render() {
+    return (
+      <div>
+        <h1>Types of Food:</h1>
+        { /* change code below this line */ }
+        <Fruits />
+        { /* change code above this line */ }
+        <Vegetables />
+      </div>
+    );
+  }
+};
+```
+<br>
+
+## [12. Render a Class Component to the DOM](#react-12)
+Here, we are trying to render React component to DOM. <br>
+`ReactDOM.render(componentToRender, targetNode)` <br>
+For JSX elements, you pass in the name of the element that you want to render. However, for React components, you need to use the same syntax as if you were rendering a nested component, for example
+<br>
+`ReactDOM.render(<ComponentToRender />, targetNode). ` <br>
+
+### Question
+Both the Fruits and `Vegetables` components are defined for you behind the scenes. Render both components as children of the `TypesOfFood` component, then render `TypesOfFood` to the DOM. There is a div with `id='challenge-node'` available for you to use.
+
+### Answer
+```
+
+class TypesOfFood extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+  render() {
+    return (
+      <div>
+        <h1>Types of Food:</h1>
+        {/* change code below this line */}
+        <Fruits />
+        <Vegetables />
+        {/* change code above this line */}
+      </div>
+    );
+  }
+};
+
+// change code below this line
+ReactDOM.render(<TypesOfFood />, document.getElementById('challenge-node'));
+```
+<br>
+
+## [13. Write a React Component from Scratch](#react-13)
+Review previous lectures.
+
+### Question
+Define a class `MyComponent` that extends `React.Component`. Its render method should return a div that contains an `h1` tag with the text: `My First React Component!` in it. Use this text exactly, the case and punctuation matter. Make sure to call the constructor for your component, too. <br>
+Render this component to the DOM using `ReactDOM.render()`. There is a div with `id='challenge-node'` available for you to use.
+
+### Answer
+```
+// change code below this line
+class MyComponent extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+
+  render() {
+    return(
+      <div><h1>{"My First React Component!"}</h1></div>
+    );
+  }
+}
+
+ReactDOM.render(<MyComponent />, document.getElementById('challenge-node'));
+```
+
 
