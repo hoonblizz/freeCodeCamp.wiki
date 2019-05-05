@@ -130,8 +130,101 @@ const JSX = (
 ## [7. Create a Stateless Functional Component](#react-7)
 Everything in React is **Component**. One way to create a component is by Javascript. <br>
 In this way, **stateless functional component** is created. Stateless refers not to manage or track changes to that data. <br>
-Before creating a component, notice that the name of components must start **capital**. 
+Before creating a component, notice that the name of components must start **capital**. <br>
+For example, <br>
+```
+const DemoComponent = function() {
+  return (
+    <div className='customClass' />
+  );
+};
+```
 
+### Question
+The code editor has a function called MyComponent. Complete this function so it returns a single div element which contains some string of text.
 
+### Answer
+```
+const MyComponent = function() {
+  return(
+    <div>{"here's some string"}</div>
+  );
+}
+```
 
+<br>
+
+## [8. Create a React Component](#react-8)
+Another way to create a component is ```class``` syntax. For example, <br>
+```
+class Kitten extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+
+  render() {
+    return ( <h1>Hi</h1> );
+  }
+}
+```
+
+### Question
+```MyComponent``` is defined in the code editor using class syntax. Finish writing the render method so it returns a ```div``` element that contains an h1 with the text Hello React!.
+
+### Answer
+```
+class MyComponent extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+  render() {
+    return(
+      <div>
+        <h1>Hello React!</h1>
+      </div>
+    );
+  }
+};
+```
+
+<br>
+
+## [9. Create a Component with Composition](#react-9)
+Assume you are creating an app with 3 components, a Navbar, Dashboard, and Footer. <br>
+Then you must include these components in the parent component ```<App></App>```. For example, <br>
+```
+return (
+<App>
+  <Navbar />
+  <Dashboard />
+  <Footer />
+</App>
+)
+```
+
+### Question
+In the code editor, there is a simple functional component called ```ChildComponent``` and a React component called ```ParentComponent```. Compose the two together by rendering the ```ChildComponent``` within the ```ParentComponent```. Make sure to close the ```ChildComponent``` tag with a forward slash.
+
+### Answer
+```
+const ChildComponent = () => {
+  return (
+    <div><p>I am the child</p></div>
+  );
+};
+
+class ParentComponent extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+  render() {
+    return (
+      <div>
+        <h1>I am the parent</h1>
+        <ChildComponent />
+      </div>
+    );
+  }
+};
+```
 
