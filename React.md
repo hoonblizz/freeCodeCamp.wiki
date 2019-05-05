@@ -45,4 +45,93 @@ let JSX =   <div>
 ReactDOM.render(JSX, document.getElementById('root'));
 ```
 
+<br>
+
+## [3. Add Comments in JSX](#react-3) 
+To put comments inside JSX, use ```{/* */}``` to wrap around the text.
+
+### Question
+Add a comment somewhere within the provided div element, without modifying the existing h1 or p elements.
+
+### Answer
+```
+const JSX = (
+  <div>
+    <h1>{/*This is a block of JSX */}</h1>
+    <p>{/*Here's a subtitle */}</p>
+  </div>
+);
+```
+
+<br>
+
+## [4. Render HTML Elements to the DOM](#react-4) 
+JSX can be directly rendered to HTML DOM using React's rendering API "ReactDOM".<br>
+``` ReactDOM.render(componentToRender, targetNode) ```
+componentToRender refers the the element(component) to render, targetNode refers the DOM node that you want to render the component to.
+
+### Question
+Use the ```ReactDOM.render()``` method to render this component to the page. You can pass defined JSX elements directly in as the first argument and use ```document.getElementById()``` to select the DOM node to render them to. There is a ```div``` with ```id='challenge-node'``` available for you to use. Make sure you don't change the JSX constant.
+
+### Answer
+```
+const JSX = (
+  <div>
+    <h1>Hello World</h1>
+    <p>Lets render this to the DOM</p>
+  </div>
+);
+// change code below this line
+ReactDOM.render(JSX, document.getElementById('challenge-node'));
+
+```
+
+<br>
+
+## [5. Define an HTML Class in JSX](#react-5) 
+In HTML, we use ```class``` to define a class. In JSX, use ```className``` instead. <br> 
+All names used in HTML like ```onclick``` is used ```onClick``` in JSX. (Notice upper case) <br>
+So, ```onchange``` becomes ```onChange``` in JSX.
+
+### Question
+Apply a class of myDiv to the div provided in the JSX code.
+
+### Answer
+```
+const JSX = (
+  <div className="myDiv">
+    <h1>Add a class to this div</h1>
+  </div>
+);
+```
+<br>
+
+## [6. Learn About Self-Closing JSX Tags](#react-6)
+In HTML, it is required to have open, closing tags like ```<div>``` and ```</div>```. But for some elements, it's not required like ```<br>```. <br>
+In JSX, any element can have a self-closing tag and every element must be closed. <br>
+For example, ```<br>``` must be like ```<br />```. <br>
+Notice that, ```<div></div>``` can be written as ```<div />```. It's valid but cannot include anything within div.<br>
+
+### Question
+Fix the errors in the code editor so that it is valid JSX and successfully transpiles. 
+
+### Answer
+```
+const JSX = (
+  <div>
+    <h2>Welcome to React!</h2> <br />
+    <p>Be sure to close all tags!</p>
+    <hr />
+  </div>
+);
+```
+<br>
+
+## [7. Create a Stateless Functional Component](#react-7)
+Everything in React is **Component**. One way to create a component is by Javascript. <br>
+In this way, **stateless functional component** is created. Stateless refers not to manage or track changes to that data. <br>
+Before creating a component, notice that the name of components must start **capital**. 
+
+
+
 
