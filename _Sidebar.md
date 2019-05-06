@@ -15,7 +15,7 @@
   * [10. Use React to Render Nested Components](https://github.com/hoonblizz/freeCodeCamp/wiki/React#react-10)
   * [11. Compose React Components](https://github.com/hoonblizz/freeCodeCamp/wiki/React#react-11)
   * [12. Render a Class Component to the DOM](https://github.com/hoonblizz/freeCodeCamp/wiki/React#react-12)
-  * [13. Write a React Component from Scratch](https://github.com/hoonblizz/freeCodeCamp/wiki/React#react-13)
+  * [13. Write a React Component from Scratch](https://github.com/hoonblizz/freeCodeCamp/wiki/React#13-write-a-react-component-from-scratch)
 
 
 ## Coding Interview Prep 
