@@ -385,4 +385,145 @@ class MyComponent extends React.Component {
 ReactDOM.render(<MyComponent />, document.getElementById('challenge-node'));
 ```
 
+<br>
 
+## [14. Pass Props to a Stateless Functional Component](#react-14)
+Props are data that can be passed to the child component. For example, if you have a parent component `<App>` that renders a child component `<Welcome />`, you can pass props by doing like, <br>
+```
+<App>
+  <Welcome user='Mark' />
+</App>
+```
+Then in `Welcome` component, you can call user data by doing something like, <br>
+`const Welcome = (props) => <h1> Hello, {props.user}! </h1>`
+
+### Question
+There are `Calendar` and `CurrentDate` components in the code editor. When rendering `CurrentDate` from the `Calendar` component, pass in property of date assigned to the current date from JavaScript's Date object. Then access this prop in the `CurrentDate` component, showing its value within the p tags. Note that for prop values to be evaluated as JavaScript, they must be enclosed in curly brackets, for instance `date={Date()}`.
+
+### Answer
+```
+const CurrentDate = (props) => {
+  return (
+    <div>
+      { /* change code below this line */ }
+      <p>The current date is: { props.date }</p>
+      { /* change code above this line */ }
+    </div>
+  );
+};
+
+class Calendar extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+  render() {
+    return (
+      <div>
+        <h3>What date is it?</h3>
+        { /* change code below this line */ }
+        <CurrentDate date={ Date() } />
+        { /* change code above this line */ }
+      </div>
+    );
+  }
+};
+```
+
+<br>
+
+## [15. Pass an Array as Props](#react-15)
+Passing an array through props is not a surprise. For example, <br>
+```
+<ParentComponent>
+  <ChildComponent colors={["green", "blue", "red"]} />
+</ParentComponent>
+```
+Then it can be used as, <br>
+`const ChildComponent = (props) => <p>{ props.colors.join(', ') }</p>`
+which is very straight forward. 
+
+### Question
+There are `List` and `ToDo` components in the code editor. When rendering each List from the `ToDo` component, pass in a tasks property assigned to an array of to-do tasks, for example `["walk dog", "workout"]`. Then access this tasks array in the `List` component, showing its value within the p element. Use `join(", ")` to display the `props.tasksarray` in the p element as a comma separated list. Today's list should have at least 2 tasks and tomorrow's should have at least 3 tasks. 
+
+### Answer
+```
+const List= (props) => {
+  { /* change code below this line */ }
+  return <p>{ props.tasks.join(", ") }</p>
+  { /* change code above this line */ }
+};
+
+class ToDo extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+  render() {
+    return (
+      <div>
+        <h1>To Do Lists</h1>
+        <h2>Today</h2>
+        { /* change code below this line */ }
+        <List tasks={ ["walk dog", "workout"] } />
+        <h2>Tomorrow</h2>
+        <List tasks={ ["walk dog", "workout", "random task"] } />
+        { /* change code above this line */ }
+      </div>
+    );
+  }
+};
+```
+
+<br>
+
+## [16. Use Default Props](#react-16)
+It's possible to set a default prop using syntax `defaultProps`. For example, <br>
+`MyComponent.defaultProps = { location: 'San Francisco' }`  <br>
+
+### Question
+The code editor shows a `ShoppingCart` component. Define default props on this component which specify a prop `items` with a value of `0`.
+
+### Answer
+```
+const ShoppingCart = (props) => {
+  return (
+    <div>
+      <h1>Shopping Cart Component</h1>
+    </div>
+  )
+};
+// change code below this line
+ShoppingCart.defaultProps = { items: 0 }
+```
+
+<br>
+
+## [17. Override Default Props](#react-17)
+Nothing much to say. Default props can be overridden. 
+
+### Question
+The `ShoppingCart` component now renders a child component Items. This `Items` component has a default prop quantity set to the integer `0`. Override the default prop by passing in a value of `10` for quantity.
+
+### Answer
+```
+const Items = (props) => {
+  return <h1>Current Quantity of Items in Cart: {props.quantity}</h1>
+}
+
+Items.defaultProps = { quantity: 0 }
+
+class ShoppingCart extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+  render() {
+    { /* change code below this line */ }
+    return <Items quantity={ 10 } />
+    { /* change code above this line */ }
+  }
+};
+```
+<br>
+
+## [18. Use PropTypes to Define the Props You Expect](#react-18)
+`propTypes` is a type checking feature to verify props data types. It works just like `defaultProps`. For example, <br>
+`MyComponent.propTypes = { handleClick: PropTypes.func.isRequired }` <br>
