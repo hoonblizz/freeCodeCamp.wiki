@@ -527,3 +527,37 @@ class ShoppingCart extends React.Component {
 ## [18. Use PropTypes to Define the Props You Expect](#react-18)
 `propTypes` is a type checking feature to verify props data types. It works just like `defaultProps`. For example, <br>
 `MyComponent.propTypes = { handleClick: PropTypes.func.isRequired }` <br>
+As of React v15.5.0, `PropTypes` is imported independently from React <br>
+`import React, { PropTypes } from 'react';` <br>
+
+### Question
+Define `propTypes` for the `Items` component to require quantity as a prop and verify that it is of type `number`.
+
+### Answer
+```
+const Items = (props) => {
+  return <h1>Current Quantity of Items in Cart: {props.quantity}</h1>
+};
+
+// change code below this line
+Items.propTypes = {
+  quantity: PropTypes.number.isRequired
+}
+// change code above this line
+
+Items.defaultProps = {
+  quantity: 0
+};
+
+class ShoppingCart extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+  render() {
+    return <Items />
+  }
+};
+```
+<br>
+
+
