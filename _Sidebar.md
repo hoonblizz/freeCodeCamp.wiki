@@ -16,6 +16,7 @@
   * [11. Compose React Components](https://github.com/hoonblizz/freeCodeCamp/wiki/React#11-compose-react-components)
   * [12. Render a Class Component to the DOM](https://github.com/hoonblizz/freeCodeCamp/wiki/React#12-render-a-class-component-to-the-dom)
   * [13. Write a React Component from Scratch](https://github.com/hoonblizz/freeCodeCamp/wiki/React#13-write-a-react-component-from-scratch)
+  * [14. Pass Props to a Stateless Functional Component](https://github.com/hoonblizz/freeCodeCamp/wiki/React#14-pass-props-to-a-stateless-functional-component)
 
 
 ## Coding Interview Prep 
