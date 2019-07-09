@@ -44,7 +44,7 @@ let JSX =   <div>
             </div>;
 ReactDOM.render(JSX, document.getElementById('root'));
 ```
-
+[Top](#react-1)
 <br>
 
 ## [3. Add Comments in JSX](#react-3) 
