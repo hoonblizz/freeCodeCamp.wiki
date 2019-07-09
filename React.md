@@ -3,11 +3,11 @@ JSX is a syntactic extension of JavaScript. Meaning, you can write JavaScript di
 For example, ``` { 'this is treated as JavaScript code' } ``` 
 
 ### Answer
-```
+```javascript
 const JSX = <h1>Hello JSX!</h1>;
 ReactDOM.render(JSX, document.getElementById('root'));
 ```
-
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [2. Create a Complex JSX Element](#react-2) 
@@ -32,7 +32,7 @@ Define a new constant JSX that renders a div which contains the following elemen
 An "h1", a "p", and an unordered list that contains three li items. You can include any text you want within each element. 
 
 ### Answer
-```
+```javascript
 let JSX =   <div>
                 <h1>First</h1>
                 <p>Second</p>
@@ -54,7 +54,7 @@ To put comments inside JSX, use ```{/* */}``` to wrap around the text.
 Add a comment somewhere within the provided div element, without modifying the existing h1 or p elements.
 
 ### Answer
-```
+```javascript
 const JSX = (
   <div>
     <h1>{/*This is a block of JSX */}</h1>
@@ -62,7 +62,7 @@ const JSX = (
   </div>
 );
 ```
-
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [4. Render HTML Elements to the DOM](#react-4) 
@@ -74,7 +74,7 @@ componentToRender refers the the element(component) to render, targetNode refers
 Use the ```ReactDOM.render()``` method to render this component to the page. You can pass defined JSX elements directly in as the first argument and use ```document.getElementById()``` to select the DOM node to render them to. There is a ```div``` with ```id='challenge-node'``` available for you to use. Make sure you don't change the JSX constant.
 
 ### Answer
-```
+```javascript
 const JSX = (
   <div>
     <h1>Hello World</h1>
@@ -85,7 +85,7 @@ const JSX = (
 ReactDOM.render(JSX, document.getElementById('challenge-node'));
 
 ```
-
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [5. Define an HTML Class in JSX](#react-5) 
@@ -97,13 +97,14 @@ So, ```onchange``` becomes ```onChange``` in JSX.
 Apply a class of myDiv to the div provided in the JSX code.
 
 ### Answer
-```
+```javascript
 const JSX = (
   <div className="myDiv">
     <h1>Add a class to this div</h1>
   </div>
 );
 ```
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [6. Learn About Self-Closing JSX Tags](#react-6)
@@ -116,7 +117,7 @@ Notice that, ```<div></div>``` can be written as ```<div />```. It's valid but c
 Fix the errors in the code editor so that it is valid JSX and successfully transpiles. 
 
 ### Answer
-```
+```javascript
 const JSX = (
   <div>
     <h2>Welcome to React!</h2> <br />
@@ -125,6 +126,7 @@ const JSX = (
   </div>
 );
 ```
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [7. Create a Stateless Functional Component](#react-7)
@@ -132,7 +134,7 @@ Everything in React is **Component**. One way to create a component is by Javasc
 In this way, **stateless functional component** is created. Stateless refers not to manage or track changes to that data. <br>
 Before creating a component, notice that the name of components must start **capital**. <br>
 For example, <br>
-```
+```javascript
 const DemoComponent = function() {
   return (
     <div className='customClass' />
@@ -144,19 +146,19 @@ const DemoComponent = function() {
 The code editor has a function called MyComponent. Complete this function so it returns a single div element which contains some string of text.
 
 ### Answer
-```
+```javascript
 const MyComponent = function() {
   return(
     <div>{"here's some string"}</div>
   );
 }
 ```
-
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [8. Create a React Component](#react-8)
 Another way to create a component is ```class``` syntax. For example, <br>
-```
+```javascript
 class Kitten extends React.Component {
   constructor(props) {
     super(props);
@@ -172,7 +174,7 @@ class Kitten extends React.Component {
 ```MyComponent``` is defined in the code editor using class syntax. Finish writing the render method so it returns a ```div``` element that contains an h1 with the text Hello React!.
 
 ### Answer
-```
+```javascript
 class MyComponent extends React.Component {
   constructor(props) {
     super(props);
@@ -186,7 +188,7 @@ class MyComponent extends React.Component {
   }
 };
 ```
-
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [9. Create a Component with Composition](#react-9)
@@ -206,7 +208,7 @@ return (
 In the code editor, there is a simple functional component called ```ChildComponent``` and a React component called ```ParentComponent```. Compose the two together by rendering the ```ChildComponent``` within the ```ParentComponent```. Make sure to close the ```ChildComponent``` tag with a forward slash.
 
 ### Answer
-```
+```javascript
 const ChildComponent = () => {
   return (
     <div><p>I am the child</p></div>
@@ -227,6 +229,7 @@ class ParentComponent extends React.Component {
   }
 };
 ```
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [10. Use React to Render Nested Components](#react-10)
@@ -236,7 +239,7 @@ Component composition is one of React's powerful features.
 There are two functional components defined in the code editor, called `TypesOfFruit` and `Fruits`. Take the `TypesOfFruit` component and compose it, or nest it, within the `Fruits` component. Then take the `Fruits` component and nest it within the `TypesOfFood` component. The result should be a child component, nested within a parent component, which is nested within a parent component of its own!
 
 ### Answer
-```
+```javascript
 const TypesOfFruit = () => {
   return (
     <div>
@@ -278,6 +281,7 @@ class TypesOfFood extends React.Component {
   }
 };
 ```
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [11. Compose React Components](#react-11)
@@ -288,7 +292,7 @@ In the code editor, the `TypesOfFood` component is already rendering a component
 Nest two components inside of `Fruits` — first `NonCitrus`, and then `Citrus`. Both of these components are provided for you in the background. Next, nest the `Fruits` class component into the `TypesOfFood` component, below the `h1` header and above `Vegetables`. The result should be a series of nested components, which uses two different component types.
 
 ### Answer
-```
+```javascript
 class Fruits extends React.Component {
   constructor(props) {
     super(props);
@@ -323,6 +327,7 @@ class TypesOfFood extends React.Component {
   }
 };
 ```
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [12. Render a Class Component to the DOM](#react-12)
@@ -336,8 +341,7 @@ For JSX elements, you pass in the name of the element that you want to render. H
 Both the Fruits and `Vegetables` components are defined for you behind the scenes. Render both components as children of the `TypesOfFood` component, then render `TypesOfFood` to the DOM. There is a div with `id='challenge-node'` available for you to use.
 
 ### Answer
-```
-
+```javascript
 class TypesOfFood extends React.Component {
   constructor(props) {
     super(props);
@@ -358,6 +362,7 @@ class TypesOfFood extends React.Component {
 // change code below this line
 ReactDOM.render(<TypesOfFood />, document.getElementById('challenge-node'));
 ```
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [13. Write a React Component from Scratch](#react-13)
@@ -368,7 +373,7 @@ Define a class `MyComponent` that extends `React.Component`. Its render method s
 Render this component to the DOM using `ReactDOM.render()`. There is a div with `id='challenge-node'` available for you to use.
 
 ### Answer
-```
+```javascript
 // change code below this line
 class MyComponent extends React.Component {
   constructor(props) {
@@ -384,7 +389,7 @@ class MyComponent extends React.Component {
 
 ReactDOM.render(<MyComponent />, document.getElementById('challenge-node'));
 ```
-
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [14. Pass Props to a Stateless Functional Component](#react-14)
@@ -401,7 +406,7 @@ Then in `Welcome` component, you can call user data by doing something like, <br
 There are `Calendar` and `CurrentDate` components in the code editor. When rendering `CurrentDate` from the `Calendar` component, pass in property of date assigned to the current date from JavaScript's Date object. Then access this prop in the `CurrentDate` component, showing its value within the p tags. Note that for prop values to be evaluated as JavaScript, they must be enclosed in curly brackets, for instance `date={Date()}`.
 
 ### Answer
-```
+```javascript
 const CurrentDate = (props) => {
   return (
     <div>
@@ -428,7 +433,7 @@ class Calendar extends React.Component {
   }
 };
 ```
-
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [15. Pass an Array as Props](#react-15)
@@ -446,7 +451,7 @@ which is very straight forward.
 There are `List` and `ToDo` components in the code editor. When rendering each List from the `ToDo` component, pass in a tasks property assigned to an array of to-do tasks, for example `["walk dog", "workout"]`. Then access this tasks array in the `List` component, showing its value within the p element. Use `join(", ")` to display the `props.tasksarray` in the p element as a comma separated list. Today's list should have at least 2 tasks and tomorrow's should have at least 3 tasks. 
 
 ### Answer
-```
+```javascript
 const List= (props) => {
   { /* change code below this line */ }
   return <p>{ props.tasks.join(", ") }</p>
@@ -472,7 +477,7 @@ class ToDo extends React.Component {
   }
 };
 ```
-
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [16. Use Default Props](#react-16)
@@ -483,7 +488,7 @@ It's possible to set a default prop using syntax `defaultProps`. For example, <b
 The code editor shows a `ShoppingCart` component. Define default props on this component which specify a prop `items` with a value of `0`.
 
 ### Answer
-```
+```javascript
 const ShoppingCart = (props) => {
   return (
     <div>
@@ -494,7 +499,7 @@ const ShoppingCart = (props) => {
 // change code below this line
 ShoppingCart.defaultProps = { items: 0 }
 ```
-
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [17. Override Default Props](#react-17)
@@ -504,7 +509,7 @@ Nothing much to say. Default props can be overridden.
 The `ShoppingCart` component now renders a child component Items. This `Items` component has a default prop quantity set to the integer `0`. Override the default prop by passing in a value of `10` for quantity.
 
 ### Answer
-```
+```javascript
 const Items = (props) => {
   return <h1>Current Quantity of Items in Cart: {props.quantity}</h1>
 }
@@ -522,6 +527,7 @@ class ShoppingCart extends React.Component {
   }
 };
 ```
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [18. Use PropTypes to Define the Props You Expect](#react-18)
@@ -534,7 +540,7 @@ As of React v15.5.0, `PropTypes` is imported independently from React <br>
 Define `propTypes` for the `Items` component to require quantity as a prop and verify that it is of type `number`.
 
 ### Answer
-```
+```javascript
 const Items = (props) => {
   return <h1>Current Quantity of Items in Cart: {props.quantity}</h1>
 };
@@ -558,6 +564,7 @@ class ShoppingCart extends React.Component {
   }
 };
 ```
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 
@@ -569,7 +576,7 @@ When a parent sends props to its child, do something like, <br>
 Render an instance of the `ReturnTempPassword` component in the parent component `ResetPassword`. Here, give `ReturnTempPassword` a prop of `tempPassword` and assign it a value of a string that is at least 8 characters long. Within the child, `ReturnTempPassword`, access the `tempPassword` prop within the strong tags to make sure the user sees the temporary password.
 
 ### Answer
-```
+```javascript
 class ReturnTempPassword extends React.Component {
   constructor(props) { super(props); }
   render() {
@@ -599,6 +606,7 @@ class ResetPassword extends React.Component {
   }
 };
 ```
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [20. Review Using Props with Stateless Functional Components](#react-20)
@@ -610,7 +618,7 @@ Notice that only difference comes from the existence of an internal state.
 ### Question
 The code editor has a `CampSite` component that renders a `Camper` component as a child. Define the `Camper` component and assign it default props of `{ name: 'CamperBot' }`. Inside the `Camper` component, render any code that you want, but make sure to have one p element that includes only the name value that is passed in as a prop. Finally, define propTypes on the `Camper` component to require name to be provided as a prop and verify that it is of type string.
 ### Answer
-```
+```javascript
 class CampSite extends React.Component {
   constructor(props) {
     super(props);
@@ -638,6 +646,7 @@ Camper.defaultProps = {
   name: 'CamperBot'
 };
 ```
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [21. Create a Stateful Component](#react-21)
@@ -653,7 +662,7 @@ Then you have access to the state object throughout the life of your component. 
 ### Question
 Initialize the component with state in the constructor and assign your name to a property of name.
 ### Answer
-```
+```javascript
 class StatefulComponent extends React.Component {
   constructor(props) {
     super(props);
@@ -669,6 +678,7 @@ class StatefulComponent extends React.Component {
   }
 };
 ```
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [22. Render State in the User Interface](#react-22)
@@ -677,7 +687,7 @@ If your data changes, your UI will change. React uses what is called a virtual D
 ### Question
 Define an h1 tag in the component's render method which renders the value of name from the component's state.
 ### Answer
-```
+```javascript
 class MyComponent extends React.Component {
   constructor(props) {
     super(props);
@@ -696,6 +706,7 @@ class MyComponent extends React.Component {
   }
 };
 ```
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [23. Render State in the User Interface Another Way](#react-23)
@@ -729,5 +740,5 @@ class MyComponent extends React.Component {
   }
 };
 ```
-
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
