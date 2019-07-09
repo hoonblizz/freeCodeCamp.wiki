@@ -44,7 +44,7 @@ let JSX =   <div>
             </div>;
 ReactDOM.render(JSX, document.getElementById('root'));
 ```
-[Top](#1-create-a-simple-jsx-element)
+#### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
 
 ## [3. Add Comments in JSX](#react-3) 
