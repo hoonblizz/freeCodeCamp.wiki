@@ -742,3 +742,218 @@ class MyComponent extends React.Component {
 ```
 #### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
+
+## [24. Set State with this.setState](#react-24)
+You call the `setState` method within your component class like so: `this.setState()`, passing in an object with key-value pairs. <br>
+```javascript
+this.setState({
+  username: 'Lewis'
+});
+```
+**React expects you to never modify state directly, instead always use `this.setState()`**. <br>
+### Question
+There is a button element in the code editor which has an `onClick()` handler. This handler is triggered when the button receives a click event in the browser, and runs the handleClick method defined on MyComponent. Within the handleClick method, update the component state using `this.setState()`. Set the name property in state to equal the string React Rocks!.
+
+### Answer
+```javascript
+class MyComponent extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      name: 'Initial State'
+    };
+    this.handleClick = this.handleClick.bind(this);
+  }
+  handleClick() {
+    // change code below this line
+    this.setState({ name: 'React Rocks!' })
+    // change code above this line
+  }
+  render() {
+    return (
+      <div>
+        <button onClick={this.handleClick}>Click Me</button>
+        <h1>{this.state.name}</h1>
+      </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [25. Bind 'this' to a Class Method](#react-25)
+You can also define methods for your component class. <br>
+You may have noticed the last challenge used `this.handleClick = this.handleClick.bind(this)` for its `handleClick` method in the constructor. <br>
+Then, when you call a function like `this.setState()` within your class method, **this refers to the class and will not be `undefined`**. <br>
+
+### Question
+The code editor has a component with a state that keeps track of an item count. It also has a method which allows you to increment this item count. However, the method doesn't work because it's using the `this` keyword that is undefined. Fix it by explicitly binding this to the `addItem()` method in the component's constructor.
+Next, add a click handler to the button element in the render method. It should trigger the `addItem()` method when the button receives a click event. Remember that the method you pass to the `onClick` handler needs curly braces because it should be interpreted directly as JavaScript.
+Once you complete the above steps you should be able to click the button and see the item count increment in the HTML.
+
+### Answer
+```javascript
+class MyComponent extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      itemCount: 0
+    };
+    // change code below this line
+    this.addItem = this.addItem.bind(this);
+    // change code above this line
+  }
+  addItem() {
+    this.setState({
+      itemCount: this.state.itemCount + 1
+    });
+  }
+  render() {
+    return (
+      <div>
+        { /* change code below this line */ }
+        <button onClick={ this.addItem }>Click Me</button>
+        { /* change code above this line */ }
+        <h1>Current Item Count: {this.state.itemCount}</h1>
+      </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [26. Use State to Toggle an Element](#react-26)
+More complex way of using state is for example, monitoring status of a value, then render the UI conditionally based on this value. <br>
+
+### Question
+MyComponent has a visibility property which is initialized to false. The render method returns one view if the value of visibility is true, and a different view if it is false.
+Currently, there is no way of updating the visibility property in the component's state. The value should toggle back and forth between true and false. There is a click handler on the button which triggers a class method called toggleVisibility(). Define this method so the state of visibility toggles to the opposite value when the method is called. If visibility is false, the method sets it to true, and vice versa.
+Finally, click the button to see the conditional rendering of the component based on its state.
+
+### Answer
+```javascript
+class MyComponent extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      visibility: false
+    };
+    // change code below this line
+    this.toggleVisibility = this.toggleVisibility.bind(this);
+    // change code above this line
+  }
+  // change code below this line
+  toggleVisibility() {
+    this.setState({ visibility: !this.state.visibility });
+  }
+  // change code above this line
+  render() {
+    if (this.state.visibility) {
+      return (
+        <div>
+          <button onClick={this.toggleVisibility}>Click Me</button>
+          <h1>Now you see me!</h1>
+        </div>
+      );
+    } else {
+      return (
+        <div>
+          <button onClick={this.toggleVisibility}>Click Me</button>
+        </div>
+      );
+    }
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [27. Write a Simple Counter](#react-27)
+Review of initializing state, writing methods that set state, and assigning click handlers to trigger these methods.<br>
+
+### Question
+The `Counter` component keeps track of a count value in state. There are two buttons which call methods `increment()` and `decrement()`. Write these methods so the counter value is incremented or decremented by 1 when the appropriate button is clicked. Also, create a `reset()` method so when the reset button is clicked, the count is set to 0.
+
+### Answer
+```javascript
+class Counter extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { count: 0 };
+    // change code below this line
+    this.increment = this.increment.bind(this);
+    this.decrement = this.decrement.bind(this);
+    this.reset = this.reset.bind(this);
+    // change code above this line
+  }
+  // change code below this line
+  increment() {
+    this.setState({ count: ++this.state.count });
+  }
+  decrement() {
+    this.setState({ count: --this.state.count });
+  }
+  reset() {
+    this.setState({ count: 0 });
+  }
+  // change code above this line
+  render() {
+    return (
+      <div>
+        <button className='inc' onClick={this.increment}>Increment!</button>
+        <button className='dec' onClick={this.decrement}>Decrement!</button>
+        <button className='reset' onClick={this.reset}>Reset</button>
+        <h1>Current Count: {this.state.count}</h1>
+      </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [28. Create a Controlled Input](#react-28)
+Form control elements for text input, such as `input` and `textarea`, maintain their own state in the DOM as the user types. <br>
+you can move this **mutable** state into a React component's `state`. <br>
+
+### Question
+First, create a method called handleChange() that has a parameter called event. When the method is called, it receives an event object that contains a string of text from the input element. You can access this string with event.target.value inside the method. Update the input property of the component's state with this new string.<br>
+In the render method, create the input element above the h4 tag. Add a value attribute which is equal to the input property of the component's state. Then add an onChange() event handler set to the handleChange() method.<br>
+When you type in the input box, that text is processed by the handleChange() method, set as the input property in the local state, and rendered as the value in the input box on the page. The component state is the single source of truth regarding the input data.<br>
+
+### Answer
+```javascript
+class ControlledInput extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      input: ''
+    };
+    // change code below this line
+    this.handleChange = this.handleChange.bind(this);
+    // change code above this line
+  }
+  // change code below this line
+  handleChange(event) {
+    this.setState({
+      input: event.target.value
+    });
+  }
+  // change code above this line
+  render() {
+    return (
+      <div>
+        { /* change code below this line */}
+        <input type="text" value={this.state.input} onChange={this.handleChange} />
+        { /* change code above this line */}
+        <h4>Controlled Input:</h4>
+        <p>{this.state.input}</p>
+      </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
