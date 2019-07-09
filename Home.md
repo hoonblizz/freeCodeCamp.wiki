@@ -20,6 +20,13 @@ This page is not for codes or specific projects but for my personal journey as a
   * [11. Compose React Components](https://github.com/hoonblizz/freeCodeCamp/wiki/React#11-compose-react-components)
   * [12. Render a Class Component to the DOM](https://github.com/hoonblizz/freeCodeCamp/wiki/React#12-render-a-class-component-to-the-dom)
   * [13. Write a React Component from Scratch](https://github.com/hoonblizz/freeCodeCamp/wiki/React#13-write-a-react-component-from-scratch)
+  * [14. Pass Props to a Stateless Functional Component](https://github.com/hoonblizz/freeCodeCamp/wiki/React#14-pass-props-to-a-stateless-functional-component)
+  * [15. Pass an Array as Props](https://github.com/hoonblizz/freeCodeCamp/wiki/React#15-pass-an-array-as-props)
+  * [16. Use Default Props](https://github.com/hoonblizz/freeCodeCamp/wiki/React#16-use-default-props)
+  * [17. Override Default Props](https://github.com/hoonblizz/freeCodeCamp/wiki/React#17-override-default-props)
+  * [18. Use PropTypes to Define the Props You Expect](https://github.com/hoonblizz/freeCodeCamp/wiki/React#18-use-proptypes-to-define-the-props-you-expect)
+
+
 
 
 ## Coding Interview Prep 
