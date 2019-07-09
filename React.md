@@ -601,3 +601,41 @@ class ResetPassword extends React.Component {
 ```
 <br>
 
+## [20. Review Using Props with Stateless Functional Components](#react-20)
+`stateless functional component` is any function you write which accepts props and returns JSX. <br>
+`stateless component` is a class that extends `React.Component`, but does not use internal state. <br>
+`stateful component` is any component that does maintain its own internal state. <br>
+Notice that only difference comes from the existence of an internal state. 
+<br>
+### Question
+The code editor has a `CampSite` component that renders a `Camper` component as a child. Define the `Camper` component and assign it default props of `{ name: 'CamperBot' }`. Inside the `Camper` component, render any code that you want, but make sure to have one p element that includes only the name value that is passed in as a prop. Finally, define propTypes on the `Camper` component to require name to be provided as a prop and verify that it is of type string.
+### Answer
+```
+class CampSite extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+  render() {
+    return (
+      <div>
+        <Camper />
+      </div>
+    );
+  }
+};
+// change code below this line
+const Camper = (props) => {
+   return (
+     <p>{props.name}</p>
+   );
+};
+
+Camper.propTypes = {
+  name: PropTypes.string.isRequired
+};
+
+Camper.defaultProps = {
+  name: 'CamperBot'
+};
+```
+<br>
