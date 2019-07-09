@@ -639,3 +639,95 @@ Camper.defaultProps = {
 };
 ```
 <br>
+
+## [21. Create a Stateful Component](#react-21)
+Until lecture 20, it was all about stateless components. <br>
+We want your apps to respond to state changes and present an updated UI when necessary. <br>
+To declare state, do the following in `constructor` <br>
+```
+this.state = {
+  // describe your state here
+}
+```
+Then you have access to the state object throughout the life of your component. <br>
+### Question
+Initialize the component with state in the constructor and assign your name to a property of name.
+### Answer
+```
+class StatefulComponent extends React.Component {
+  constructor(props) {
+    super(props);
+    // initialize state here
+    this.state = { name: 'Taehoon' }
+  }
+  render() {
+    return (
+      <div>
+        <h1>{this.state.name}</h1>
+      </div>
+    );
+  }
+};
+```
+<br>
+
+## [22. Render State in the User Interface](#react-22)
+You can access the data with `this.state` in the component. <br>
+If your data changes, your UI will change. React uses what is called a virtual DOM, to keep track of changes behind the scenes. <br>When state data updates, it triggers a re-render of the components using that data - including child components that received the data as a prop. <br>
+### Question
+Define an h1 tag in the component's render method which renders the value of name from the component's state.
+### Answer
+```
+class MyComponent extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      name: 'freeCodeCamp'
+    }
+  }
+  render() {
+    return (
+      <div>
+        { /* change code below this line */ }
+        <h1>{ this.state.name }</h1>
+        { /* change code above this line */ }
+      </div>
+    );
+  }
+};
+```
+<br>
+
+## [23. Render State in the User Interface Another Way](#react-23)
+Another way to access state in a component is in `Render()`, before `return`, you can write JavaScript directly. 
+<br> 
+### Question
+In the MyComponent render method, define a const called name and set it equal to the name value in the component's state. **Because you can write JavaScript directly in this part of the code, you don't have to enclose this reference in curly braces**.
+
+Next, in the return statement, render this value in an h1 tag using the variable name. Remember, you need to use the JSX syntax (curly braces for JavaScript) in the return statement.
+
+### Answer
+```javascript
+class MyComponent extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      name: 'freeCodeCamp'
+    }
+  }
+  render() {
+    // change code below this line
+    const name = this.state.name;
+    // change code above this line
+    return (
+      <div>
+        { /* change code below this line */ }
+        <h1>{ name }</h1>
+        { /* change code above this line */ }
+      </div>
+    );
+  }
+};
+```
+
+<br>
