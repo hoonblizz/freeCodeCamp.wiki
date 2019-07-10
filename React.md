@@ -1139,3 +1139,767 @@ class MyComponent extends React.Component {
 ```
 #### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
+
+## [33. Use the Lifecycle Method componentDidMount](#react-33)
+`componentDidMount()`. This method is called after a component is mounted to the DOM. Any calls to setState() here will trigger a re-rendering of your component. 
+
+### Question
+There is a mock API call in `componentDidMount()`. It sets state after 2.5 seconds to simulate calling a server to retrieve data. This example requests the current total active users for a site. In the render method, render the value of activeUsers in the h1. Watch what happens in the preview, and feel free to change the timeout to see the different effects.
+
+### Answer
+```javascript
+class MyComponent extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      activeUsers: null
+    };
+  }
+  componentDidMount() {
+    setTimeout( () => {
+      this.setState({
+        activeUsers: 1273
+      });
+    }, 2500);
+  }
+  render() {
+    return (
+      <div>
+        <h1>Active Users: { this.state.activeUsers }</h1>
+      </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [34. Add Event Listeners](#react-34)
+The `componentDidMount()` method is also the best place to attach any event listeners you need to add for specific functionality.
+
+### Question
+Attach an event listener in the componentDidMount() method for keydown events and have these events trigger the callback handleKeyPress(). You can use document.addEventListener() which takes the event (in quotes) as the first argument and the callback as the second argument.<br>
+Then, in componentWillUnmount(), remove this same event listener. You can pass the same arguments to document.removeEventListener(). It's good practice to use this lifecycle method to do any clean up on React components before they are unmounted and destroyed. Removing event listeners is an example of one such clean up action. <br>
+
+### Answer
+```javascript
+class MyComponent extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      message: ''
+    };
+    this.handleEnter = this.handleEnter.bind(this);
+    this.handleKeyPress = this.handleKeyPress.bind(this);
+  }
+  // change code below this line
+  componentDidMount() {
+    document.addEventListener('keydown', this.handleKeyPress);
+  }
+  componentWillUnmount() {
+    document.removeEventListener('keydown', this.handleKeyPress);
+  }
+  // change code above this line
+  handleEnter() {
+    this.setState({
+      message: this.state.message + 'You pressed the enter key! '
+    });
+  }
+  handleKeyPress(event) {
+    if (event.keyCode === 13) {
+      this.handleEnter();
+    }
+  }
+  render() {
+    return (
+      <div>
+        <h1>{this.state.message}</h1>
+      </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [35. Manage Updates with Lifecycle Methods](#react-35)
+`componentWillReceiveProps()` is called whenever a component is receiving new props. <br>
+This method receives the new props as an argument, which is usually written as `nextProps`. <br>
+You can compare with `this.prop`s and perform actions **before** the component updates. <br><br>
+`componentDidUpdate()` is called immediately after a component re-renders. <br>
+
+### Question
+The child component Dialog receives message props from its parent, the Controller component. Write the componentWillReceiveProps() method in the Dialog component and have it log this.props and nextProps to the console. You'll need to pass nextProps as an argument to this method and although it's possible to name it anything, name it nextProps here.<br>
+Next, add componentDidUpdate() in the Dialog component, and log a statement that says the component has updated. This method works similar to componentWillUpdate(), which is provided for you. Now click the button to change the message and watch your browser console. The order of the console statements show the order the methods are called.
+
+### Answer
+```javascript
+class Dialog extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+  componentWillUpdate() {
+    console.log('Component is about to update...');
+  }
+  // change code below this line
+  componentWillReceiveProps(nextProps) {
+    console.log(this.props);
+    console.log(nextProps);
+  }
+  componentDidUpdate() {
+    console.log('Component has updated.');
+  }
+  // change code above this line
+  render() {
+    return <h1>{this.props.message}</h1>
+  }
+};
+
+class Controller extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      message: 'First Message'
+    };
+    this.changeMessage = this.changeMessage.bind(this);
+  }
+  changeMessage() {
+    this.setState({
+      message: 'Second Message'
+    });
+  }
+  render() {
+    return (
+      <div>
+        <button onClick={this.changeMessage}>Update</button>
+        <Dialog message={this.state.message}/>
+      </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [36. Optimize Re-Renders with shouldComponentUpdate](#react-36)
+`shouldComponentUpdate()` provides a lifecycle method you can call when child components receive new `state` or `props`, and declare specifically if the components should update or not. <br>
+It takes `nextProps` and `nextState` as parameters then you need to update or not, and return `true` or `false` accordingly. <br>
+This method is a useful way to **optimize performance**. <br>
+
+### Question
+The shouldComponentUpdate() method is added in a component called OnlyEvens. Currently, this method returns true so OnlyEvens re-renders every time it receives new props. Modify the method so OnlyEvens updates only if the value of its new props is even. Click the Add button and watch the order of events in your browser's console as the other lifecycle hooks are triggered.
+
+### Answer
+```javascript
+class OnlyEvens extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+  shouldComponentUpdate(nextProps, nextState) {
+    console.log('Should I update?');
+    // change code below this line
+    return (nextProps.value % 2 === 0); 
+    // change code above this line
+  }
+  componentWillReceiveProps(nextProps) {
+    console.log('Receiving new props...');
+  }
+  componentDidUpdate() {
+    console.log('Component re-rendered.');
+  }
+  render() {
+    return <h1>{this.props.value}</h1>
+  }
+};
+
+class Controller extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      value: 0
+    };
+    this.addValue = this.addValue.bind(this);
+  }
+  addValue() {
+    this.setState({
+      value: this.state.value + 1
+    });
+  }
+  render() {
+    return (
+      <div>
+        <button onClick={this.addValue}>Add</button>
+        <OnlyEvens value={this.state.value}/>
+      </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [37. Introducing Inline Styles](#react-37)
+For example in HTML, <br>
+`<div style="color: yellow; font-size: 16px">Mellow Yellow</div>` <br>
+In JSX, it's like, <br>
+`<div style={{color: "yellow", fontSize: 16}}>Mellow Yellow</div>` <br>
+
+### Question
+Add a style attribute to the div in the code editor to give the text a color of red and font size of 72px.
+Note that you can optionally set the font size to be a number, omitting the units "px", or write it as "72px".
+
+### Answer
+```javascript
+class Colorful extends React.Component {
+  render() {
+    return ( <div style={{fontSize: "72px", color: "red"}}>Big Red</div> );
+  }
+};
+
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [38. Add Inline Styles in React](#react-38)
+Notice that if in HTML, it's `font-size`, then it should be 'fontSize' in JSX. (**Hyphenated words are invalid**) <br>
+
+### Question
+If you have a large set of styles, you can assign a style object to a constant to keep your code organized. Uncomment the styles constant and declare an object with three style properties and their values. Give the div a color of "purple", a font-size of 40, and a border of "2px solid purple". Then set the style attribute equal to the styles constant.
+
+### Answer
+```javascript
+const styles = {
+  color: "purple", fontSize: 40, border: "2px solid purple"
+}
+// change code above this line
+class Colorful extends React.Component {
+  render() {
+    // change code below this line
+    return (
+      <div style={ styles }>Style Me!</div>
+    );
+    // change code above this line
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [39. Use Advanced JavaScript in React Render Method](#react-39)
+You can also write JavaScript directly in your render methods, before the return statement, without inserting it inside of curly braces. This is because it is not yet within the JSX code. <br>
+
+### Question
+In the code provided, the render method has an array that contains 20 phrases to represent the answers found in the classic 1980's Magic Eight Ball toy. The button click event is bound to the ask method, so each time the button is clicked a random number will be generated and stored as the randomIndex in state. On line 52, delete the string "change me!" and reassign the answer const so your code randomly accesses a different index of the possibleAnswers array each time the component updates. Finally, insert the answer const inside the p tags. <br>
+
+### Answer
+```javascript
+const inputStyle = {
+  width: 235,
+  margin: 5
+}
+
+class MagicEightBall extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      userInput: '',
+      randomIndex: ''
+    }
+    this.ask = this.ask.bind(this);
+    this.handleChange = this.handleChange.bind(this);
+  }
+  ask() {
+    if (this.state.userInput) {
+      this.setState({
+        randomIndex: Math.floor(Math.random() * 20),
+        userInput: ''
+      });
+    }
+  }
+  handleChange(event) {
+    this.setState({
+      userInput: event.target.value
+    });
+  }
+  render() {
+    const possibleAnswers = [
+      'It is certain',
+      'It is decidedly so',
+      'Without a doubt', 
+      'Yes, definitely',
+      'You may rely on it',
+      'As I see it, yes',
+      'Outlook good',
+      'Yes',
+      'Signs point to yes',
+      'Reply hazy try again',
+      'Ask again later',
+      'Better not tell you now',
+      'Cannot predict now',
+      'Concentrate and ask again',
+      'Don\'t count on it', 
+      'My reply is no',
+      'My sources say no',
+      'Most likely',
+      'Outlook not so good',
+      'Very doubtful'
+    ];
+    const answer = possibleAnswers[this.state.randomIndex] // << change code here
+    return (
+      <div>
+        <input type="text" value={this.state.userInput} onChange={this.handleChange} style={inputStyle} />
+        <br />
+        <button onClick={this.ask}>
+          Ask the Magic Eight Ball!
+        </button><br />
+        <h3>Answer:</h3>
+        <p>
+          { /* change code below this line */ }
+          { answer }
+          { /* change code above this line */ }
+        </p>
+      </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [40. Render with an If/Else Condition](#react-40)
+You can do a standard if/else statement in the render() method of a React component. <br>
+
+### Question
+MyComponent contains a boolean in its state which tracks whether you want to display some element in the UI or not. The button toggles the state of this value. Currently, it renders the same UI every time. Rewrite the render() method with an if/else statement so that if display is true, you return the current markup. Otherwise, return the markup without the h1 element. <br>
+
+### Answer
+```javascript
+class MyComponent extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      display: true
+    }
+    this.toggleDisplay = this.toggleDisplay.bind(this);
+  }
+  toggleDisplay() {
+    this.setState({
+      display: !this.state.display
+    });
+  }
+  render() {
+    // change code below this line
+    if(this.state.display) {
+      return (
+        <div>
+          <button onClick={this.toggleDisplay}>Toggle Display</button>
+          <h1>Displayed!</h1>
+        </div>
+      );
+    } else {
+      return (
+        <div>
+          <button onClick={this.toggleDisplay}>Toggle Display</button>
+        </div>
+      );
+    }
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [41. Use && for a More Concise Conditional](#react-41)
+You can use the && logical operator to perform conditional logic in a more concise way. <br>
+`{condition && <p>markup</p>}` <br>
+
+### Question
+Solve the previous example again, so the h1 only renders if display is true, but use the && logical operator instead of an if/else statement.
+
+### Answer
+```javascript
+class MyComponent extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      display: true
+    }
+    this.toggleDisplay = this.toggleDisplay.bind(this);
+  }
+  toggleDisplay() {
+    this.setState({
+      display: !this.state.display
+    });
+  }
+  render() {
+    // change code below this line
+    return (
+       <div>
+         <button onClick={this.toggleDisplay}>Toggle Display</button>
+        {
+          this.state.display && 
+          <h1>Displayed!</h1>
+        }
+       </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [42. Use a Ternary Expression for Conditional Rendering](#react-42)
+The **ternary operator** is often utilized as a shortcut for if/else statements in JavaScript. <br>
+`condition ? expressionIfTrue : expressionIfFalse` <br>
+
+### Question
+The code editor has three constants defined within the CheckUserAge component's render() method. They are called buttonOne, buttonTwo, and buttonThree. Each of these is assigned a simple JSX expression representing a button element. First, initialize the state of CheckUserAge with input and userAge both set to values of an empty string.
+<br>
+Once the component is rendering information to the page, users should have a way to interact with it. Within the component's return statement, set up a ternary expression that implements the following logic: when the page first loads, render the submit button, buttonOne, to the page. Then, when a user enters their age and clicks the button, render a different button based on the age. If a user enters a number less than 18, render buttonThree. If a user enters a number greater than or equal to 18, render buttonTwo.
+
+### Answer
+```javascript
+
+const inputStyle = {
+  width: 235,
+  margin: 5
+}
+
+class CheckUserAge extends React.Component {
+  constructor(props) {
+    super(props);
+    // change code below this line
+    this.state = {
+      input: '',
+      userAge: ''
+    };
+    // change code above this line
+    this.submit = this.submit.bind(this);
+    this.handleChange = this.handleChange.bind(this);
+  }
+  handleChange(e) {
+    this.setState({
+      input: e.target.value,
+      userAge: ''
+    });
+  }
+  submit() {
+    this.setState({
+      userAge: this.state.input
+    });
+  }
+  render() {
+    const buttonOne = <button onClick={this.submit}>Submit</button>;
+    const buttonTwo = <button>You May Enter</button>;
+    const buttonThree = <button>You Shall Not Pass</button>;
+    return (
+      <div>
+        <h3>Enter Your Age to Continue</h3>
+        <input
+          style={inputStyle}
+          type="number"
+          value={this.state.input}
+          onChange={this.handleChange} /><br />
+        {
+          /* change code here */
+          (this.state.userAge >= 18) ? buttonTwo : (this.state.userAge== '')? buttonOne : buttonThree
+        }
+      </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [43. Render Conditionally from Props](#react-43)
+One important topic left to discuss that lets you combine any or all of these concepts (if/else, &&, null and the ternary operator) with another powerful React feature: props. <br>
+
+### Question
+The code editor has two components that are partially defined for you: a parent called GameOfChance, and a child called Results. They are used to create a simple game where the user presses a button to see if they win or lose.
+<br>
+First, you'll need a simple expression that randomly returns a different value every time it is run. You can use Math.random(). This method returns a value between 0 (inclusive) and 1 (exclusive) each time it is called. So for 50/50 odds, use Math.random() > .5 in your expression. Statistically speaking, this expression will return true 50% of the time, and false the other 50%. On line 30, replace the comment with this expression to complete the variable declaration. <br>
+Now you have an expression that you can use to make a randomized decision in the code. Next you need to implement this. Render the Results component as a child of GameOfChance, and pass in expression as a prop called fiftyFifty. In the Results component, write a ternary expression to render the text "You win!" or "You lose!" based on the fiftyFifty prop that's being passed in from GameOfChance. Finally, make sure the handleClick() method is correctly counting each turn so the user knows how many times they've played. This also serves to let the user know the component has actually updated in case they win or lose twice in a row. <br>
+
+### Answer
+```javascript
+class Results extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+  render() {
+    return (
+      <h1>
+      {
+        /* change code here */
+        (this.props.fiftyFifty) ? "You win!" : "You lose!"
+      }
+      </h1>
+    )
+  };
+};
+
+class GameOfChance extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      counter: 1
+    }
+    this.handleClick = this.handleClick.bind(this);
+  }
+  handleClick() {
+    this.setState({
+      counter: ++this.state.counter // change code here
+    });
+  }
+  render() {
+    let expression = (Math.random() > .5); // change code here
+    return (
+      <div>
+        <button onClick={this.handleClick}>Play Again</button>
+        { /* change code below this line */ }
+        <Results fiftyFifty={ expression } />
+        { /* change code above this line */ }
+        <p>{'Turn: ' + this.state.counter}</p>
+      </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [44. Change Inline CSS Conditionally Based on Component State](#react-44)
+
+### Question
+The code editor has a simple controlled input component with a styled border. You want to style this border red if the user types more than 15 characters of text in the input box. Add a condition to check for this and, if the condition is valid, set the input border style to 3px solid red. You can try it out by entering text in the input.
+<br>
+
+### Answer
+```javascript
+
+class GateKeeper extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      input: ''
+    };
+    this.handleChange = this.handleChange.bind(this);
+  }
+  handleChange(event) {
+    this.setState({ input: event.target.value })
+  }
+  render() {
+    let inputStyle = {
+      border: '1px solid black'
+    };
+    // change code below this line
+    if(this.state.input.length > 15) inputStyle.border = "3px solid red" 
+    // change code above this line
+
+    return (
+      <div>
+        <h3>Don't Type Too Much:</h3>
+        <input
+          type="text"
+          style={inputStyle}
+          value={this.state.input}
+          onChange={this.handleChange} />
+      </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [45. Use Array.map() to Dynamically Render Elements](#react-45)
+You may need your components to render an **unknown number of elements** using `Array.map()`. <br>
+You need to set up your component to dynamically render the correct number of list elements. <br>
+
+### Question
+The code editor has most of the MyToDoList component set up. Some of this code should look familiar if you completed the controlled form challenge. You'll notice a textarea and a button, along with a couple of methods that track their states, but nothing is rendered to the page yet. <br>
+Inside the constructor, create a this.state object and define two states: userInput should be initialized as an empty string, and toDoList should be initialized as an empty array. Next, delete the comment in the render() method next to the items variable. In its place, map over the toDoList array stored in the component's internal state and dynamically render a li for each item. Try entering the string eat, code, sleep, repeat into the textarea, then click the button and see what happens. <br>
+
+### Answer
+```javascript
+const textAreaStyles = {
+  width: 235,
+  margin: 5
+};
+
+class MyToDoList extends React.Component {
+  constructor(props) {
+    super(props);
+    // change code below this line
+    this.state = {
+      userInput: '',
+      toDoList: []
+    }
+    // change code above this line
+    this.handleSubmit = this.handleSubmit.bind(this);
+    this.handleChange = this.handleChange.bind(this);
+  }
+  handleSubmit() {
+    const itemsArray = this.state.userInput.split(',');
+    this.setState({
+      toDoList: itemsArray
+    });
+  }
+  handleChange(e) {
+    this.setState({
+      userInput: e.target.value
+    });
+  }
+  render() {
+    // change code here
+    const items = this.state.toDoList.map((el) => {
+      return <li>{el}</li>;
+    }); 
+
+    return (
+      <div>
+        <textarea
+          onChange={this.handleChange}
+          value={this.state.userInput}
+          style={textAreaStyles}
+          placeholder="Separate Items With Commas" /><br />
+        <button onClick={this.handleSubmit}>Create List</button>
+        <h1>My "To Do" List:</h1>
+        <ul>
+          {items}
+        </ul>
+      </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [46. Give Sibling Elements a Unique Key Attribute](#react-46)
+**When you create an array of elements, each one needs a key attribute set to a unique value**. <br>
+React uses these keys to keep track of which items are added, changed, or removed. <br>
+
+### Question
+The code editor has an array with some front end frameworks and a stateless functional component named Frameworks(). Frameworks() needs to map the array to an unordered list, much like in the last challenge. Finish writing the map callback to return an li element for each framework in the frontEndFrameworks array. This time, make sure to give each li a key attribute, set to a unique value. <br>
+Normally, you want to make the key something that uniquely identifies the element being rendered. As a last resort the array index may be used, but typically you should try to use a unique identification. <br>
+
+### Answer
+```javascript
+
+const frontEndFrameworks = [
+  'React',
+  'Angular',
+  'Ember',
+  'Knockout',
+  'Backbone',
+  'Vue'
+];
+
+function Frameworks() {
+  // change code here
+  const renderFrameworks = frontEndFrameworks.map((el, index) => {
+    return <li key={ index }>{el}</li>;
+  }); 
+
+  return (
+    <div>
+      <h1>Popular Front End JavaScript Frameworks</h1>
+      <ul>
+        {renderFrameworks}
+      </ul>
+    </div>
+  );
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [47. Use Array.filter() to Dynamically Filter an Array](#react-47)
+Another method related to map is filter, which filters the contents of an array based on a condition, then returns a new array. <br>
+For example, if you have an array of users that all have a property online, <br>
+`let onlineUsers = users.filter(user => user.online);` <br>
+
+### Question
+In the code editor, MyComponent's state is initialized with an array of users. Some users are online and some aren't. Filter the array so you see only the users who are online. To do this, first use filter to return a new array containing only the users whose online property is true. Then, in the renderOnline variable, map over the filtered array, and return a li element for each user that contains the text of their username. Be sure to include a unique key as well, like in the last challenges.
+
+### Answer
+```javascript
+class MyComponent extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      users: [
+        {
+          username: 'Jeff',
+          online: true
+        },
+        {
+          username: 'Alan',
+          online: false
+        },
+        {
+          username: 'Mary',
+          online: true
+        },
+        {
+          username: 'Jim',
+          online: false
+        },
+        {
+          username: 'Sara',
+          online: true
+        },
+        {
+          username: 'Laura',
+          online: true
+        }
+      ]
+    }
+  }
+  render() {
+    // change code here
+    const usersOnline = this.state.users.filter(el => el.online); // change code here
+    const renderOnline = usersOnline.map((el, index) => {
+      return <li key={el.username + index}>{ el.username }</li>;
+    }); 
+    return (
+       <div>
+         <h1>Current Online Users:</h1>
+         <ul>
+           {renderOnline}
+         </ul>
+       </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [48. Render React on the Server with renderToString](#react-48)
+Sometimes you need to render a React component on the **server**. React provides a `renderToString()` method you can use for this purpose.<br>
+Why render on server? <br>
+1. React apps would consist of a relatively empty HTML file and a large bundle of JavaScript when it's initially loaded to the browser. <br>
+2. This creates a faster initial page load experience because the rendered HTML is smaller than the JavaScript code of the entire app. <br>
+
+### Question
+The renderToString() method is provided on ReactDOMServer, which is available here as a global object. The method takes one argument which is a React element. Use this to render App to a string.
+
+### Answer
+```javascript
+class App extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+  render() {
+    return <div/>
+  }
+};
+
+// change code below this line
+ReactDOMServer.renderToString(<App />);
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
