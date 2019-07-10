@@ -21,6 +21,19 @@
   * [16. Use Default Props](https://github.com/hoonblizz/freeCodeCamp/wiki/React#16-use-default-props)
   * [17. Override Default Props](https://github.com/hoonblizz/freeCodeCamp/wiki/React#17-override-default-props)
   * [18. Use PropTypes to Define the Props You Expect](https://github.com/hoonblizz/freeCodeCamp/wiki/React#18-use-proptypes-to-define-the-props-you-expect)
+  * [19. Access Props Using this.props](https://github.com/hoonblizz/freeCodeCamp/wiki/React#19-access-props-using-thisprops)
+  * [18. Use PropTypes to Define the Props You Expect]()
+  * [18. Use PropTypes to Define the Props You Expect]()
+  * [18. Use PropTypes to Define the Props You Expect]()
+  * [18. Use PropTypes to Define the Props You Expect]()
+  * [18. Use PropTypes to Define the Props You Expect]()
+  * [18. Use PropTypes to Define the Props You Expect]()
+  * [18. Use PropTypes to Define the Props You Expect]()
+  * [18. Use PropTypes to Define the Props You Expect]()
+  * [18. Use PropTypes to Define the Props You Expect]()
+  * [18. Use PropTypes to Define the Props You Expect]()
+  * [18. Use PropTypes to Define the Props You Expect]()
+  * [18. Use PropTypes to Define the Props You Expect]()
 
 
 
