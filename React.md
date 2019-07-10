@@ -957,3 +957,185 @@ class ControlledInput extends React.Component {
 ```
 #### [Go to Top](#1-create-a-simple-jsx-element)
 <br>
+
+## [29. Create a Controlled Form](#react-29)
+No just elements like `input` and `textarea` but also applies to other form elements as well, including the regular HTML form element. <br>
+
+### Question
+We've added a button which submits the form. You can see it has the type set to submit indicating it is the button controlling the form. Add the input element in the form and set its value and onChange() attributes like the last challenge. You should then complete the handleSubmit method so that it sets the component state property submit to the current input value in the local state.<br>
+**Note:  You also must call `event.preventDefault()` in the submit handler, to prevent the default form submit behavior which will refresh the web page.**<br>
+Finally, create an h1 tag after the form which renders the submit value from the component's state. You can then type in the form and click the button (or press enter), and you should see your input rendered to the page.<br>
+
+### Answer
+```javascript
+class MyForm extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      input: '',
+      submit: ''
+    };
+    this.handleChange = this.handleChange.bind(this);
+    this.handleSubmit = this.handleSubmit.bind(this);
+  }
+  handleChange(event) {
+    this.setState({
+      input: event.target.value
+    });
+  }
+  handleSubmit(event) {
+    // change code below this line
+    event.preventDefault();
+    this.setState({ submit: this.state.input });
+    // change code above this line
+  }
+  render() {
+    return (
+      <div>
+        <form onSubmit={this.handleSubmit}>
+          { /* change code below this line */ }
+          <input value={this.state.input} onChange={this.handleChange} />
+          { /* change code above this line */ }
+          <button type='submit'>Submit!</button>
+        </form>
+        { /* change code below this line */ }
+        <h1>{ this.state.submit }</h1>
+        { /* change code above this line */ }
+      </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [30. Pass State as Props to Child Components](#react-30)
+For example, maybe you have an App component that renders a Navbar, among other components. In your App, you have state that contains a lot of user information, but the Navbar only needs access to the user's username so it can display it. You pass that piece of state to the Navbar component as a prop.<br>
+1. This pattern is `unidirectional data flow`. <br>
+2. complex stateful apps can be broken down into just a few, or maybe a single, stateful component. The rest of your components simply receive state from the parent as props, and render a UI from that state. <br>
+
+### Question
+The MyApp component is stateful and renders a Navbar component as a child. Pass the name property in its state down to the child component, then show the name in the h1 tag that's part of the Navbar render method. <br>
+
+### Answer
+```javascript
+class MyApp extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      name: 'CamperBot'
+    }
+  }
+  render() {
+    return (
+       <div>
+         <Navbar name={ this.state.name } /* your code here */ />
+       </div>
+    );
+  }
+};
+
+class Navbar extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+  render() {
+    return (
+    <div>
+      <h1>Hello, my name is: { this.props.name }</h1>
+    </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [31. Pass a Callback as Props](#react-31)
+You can also pass handler functions or any method that's defined on a React component to a child component. <br>
+
+### Question
+There are three components outlined in the code editor. The MyApp component is the parent that will render the GetInput and RenderInput child components. Add the GetInput component to the render method in MyApp, then pass it a prop called input assigned to inputValue from MyApp's state. Also create a prop called handleChange and pass the input handler handleChange to it.<br>
+Next, add RenderInput to the render method in MyApp, then create a prop called input and pass the inputValue from state to it. Once you are finished you will be able to type in the input field in the GetInput component, which then calls the handler method in its parent via props. This updates the input in the state of the parent, which is passed as props to both children. Observe how the data flows between the components and how the single source of truth remains the state of the parent component. Admittedly, this example is a bit contrived, but should serve to illustrate how data and callbacks can be passed between React components.
+
+### Answer
+```javascript
+class MyApp extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      inputValue: ''
+    }
+    this.handleChange = this.handleChange.bind(this);
+  }
+  handleChange(event) {
+    this.setState({
+      inputValue: event.target.value
+    });
+  }
+  render() {
+    return (
+       <div>
+        { /* change code below this line */ }
+        <GetInput handleChange={ this.handleChange } />
+        <RenderInput input={ this.state.inputValue } />
+        { /* change code above this line */ }
+       </div>
+    );
+  }
+};
+
+class GetInput extends React.Component {
+  constructor(props) { super(props); }
+  render() {
+    return (
+      <div>
+        <h3>Get Input:</h3>
+        <input
+          value={this.props.input}
+          onChange={this.props.handleChange}/>
+      </div>
+    );
+  }
+};
+
+class RenderInput extends React.Component {
+  constructor(props) { super(props); }
+  render() {
+    return (
+      <div>
+        <h3>Input Render:</h3>
+        <p>{this.props.input}</p>
+      </div>
+    );
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
+
+## [32. Use the Lifecycle Method componentWillMount](#react-32)
+Lifecycle methods allow you to catch components at certain points in time <br>
+`componentWillMount()`, `componentDidMount()`, `componentWillReceiveProps()`, `shouldComponentUpdate()`, `componentWillUpdate()`, `componentDidUpdate()`, `componentWillUnmount()` <br>
+
+### Question
+The componentWillMount() method is called before the render() method when a component is being mounted to the DOM. Log something to the console within componentWillMount() - you may want to have your browser console open to see the output.
+
+### Answer
+```javascript
+class MyComponent extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+  componentWillMount() {
+    // change code below this line
+    console.log('Component will mount...')
+    // change code above this line
+  }
+  render() {
+    return <div />
+  }
+};
+```
+#### [Go to Top](#1-create-a-simple-jsx-element)
+<br>
