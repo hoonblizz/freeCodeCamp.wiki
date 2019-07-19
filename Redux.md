@@ -384,7 +384,8 @@ const store = Redux.createStore(
   asyncDataReducer,
   Redux.applyMiddleware(ReduxThunk.default)
 );
-```<br>
+```
+<br>
 Then, to create an asynchronous action, you return a function in the action creator that takes `dispatch` as an argument. See example in the question below. <br>
 
 ### Question
@@ -445,3 +446,55 @@ const store = Redux.createStore(
 <br>
 
 ## [13. Write a Counter with Redux](#redux-13) 
+So far you've learned how to <br>
+1. create actions and action creators <br>
+2. create a Redux store <br>
+3. dispatch your actions against the store <br>
+4. design state updates with pure reducers <br>
+5. manage complex state with reducer composition <br>
+6. handle asynchronous actions <br>
+
+### Question
+In this lesson, you'll implement a simple counter with Redux from scratch. The basics are provided in the code editor, but you'll have to fill in the details! Use the names that are provided and define incAction and decAction action creators, the counterReducer(), INCREMENT and DECREMENT action types, and finally the Redux store. Once you're finished you should be able to dispatch INCREMENT or DECREMENT actions to increment or decrement the state held in the store. Good luck building your first Redux app! <br>
+
+### Answer
+```javascript
+// define a constant for increment action types
+// define a constant for decrement action types
+const INCREMENT = 'INCREMENT'; 
+const DECREMENT = 'DECREMENT'; 
+
+// define the counter reducer which will increment or decrement the state based on the action it receives
+const counterReducer = (state = 0, action) => {
+  switch(action.type) {
+    default: return state;
+    case INCREMENT: return state + 1;
+    case DECREMENT: return state - 1;
+  }
+}; 
+
+// define an action creator for incrementing
+const incAction = () => {
+  return {
+    type: INCREMENT
+  }
+}; 
+
+// define an action creator for decrementing
+const decAction = () => {
+  return {
+    type: DECREMENT
+  }
+}; 
+
+// define the Redux store here, passing in your reducers
+const store = Redux.createStore(counterReducer);
+```
+#### [Go to Top](#1-create-a-redux-store)
+<br>
+
+## [14. Never Mutate State](#redux-14) 
+Immutable state means that you never modify state directly, instead, you return a new copy of state.<br>
+This term is confusing. For example, there are data types of `string`, `number`, `array`, and `object`. String and number are immutable by nature. 3 is 3. Shouldn't be changed. <br>
+However, array and object are mutable. <br>
+
