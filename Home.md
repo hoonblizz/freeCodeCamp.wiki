@@ -55,7 +55,24 @@ This page is not for codes or specific projects but for my personal journey as a
   * [46. Give Sibling Elements a Unique Key Attribute](https://github.com/hoonblizz/freeCodeCamp/wiki/React#46-give-sibling-elements-a-unique-key-attribute)
   * [47. Use Array.filter() to Dynamically Filter an Array](https://github.com/hoonblizz/freeCodeCamp/wiki/React#47-use-arrayfilter-to-dynamically-filter-an-array)
   * [48. Render React on the Server with renderToString](https://github.com/hoonblizz/freeCodeCamp/wiki/React#48-render-react-on-the-server-with-rendertostring)
-
+* ### Redux
+  * [1. Create a Redux Store](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#1-create-a-redux-store)
+  * [2. Get State from the Redux Store](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#2-get-state-from-the-redux-store)
+  * [3. Define a Redux Action](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#3-define-a-redux-action)
+  * [4. Define an Action Creator](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#4-define-an-action-creator)
+  * [5. Dispatch an Action Event](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#5-dispatch-an-action-event)
+  * [6. Handle an Action in the Store](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#6-handle-an-action-in-the-store)
+  * [7. Use a Switch Statement to Handle Multiple Actions](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#7-use-a-switch-statement-to-handle-multiple-actions)
+  * [8. Use const for Action Types](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#8-use-const-for-action-types)
+  * [9. Register a Store Listener](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#9-register-a-store-listener)
+  * [10. Combine Multiple Reducers](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#10-combine-multiple-reducers)
+  * [11. Send Action Data to the Store](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#11-send-action-data-to-the-store)
+  * [12. Use Middleware to Handle Asynchronous Actions](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#12-use-middleware-to-handle-asynchronous-actions)
+  * [13. Write a Counter with Redux](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#13-write-a-counter-with-redux)
+  * [14. Never Mutate State](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#14-never-mutate-state)
+  * [15. Use the Spread Operator on Arrays](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#15-use-the-spread-operator-on-arrays)
+  * [16. Remove an Item from an Array](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#16-remove-an-item-from-an-array)
+  * [17. Copy an Object with Object.assign](https://github.com/hoonblizz/freeCodeCamp/wiki/Redux#17-copy-an-object-with-objectassign)
 
 
 
