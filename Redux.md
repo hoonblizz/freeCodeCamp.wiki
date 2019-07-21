@@ -535,3 +535,122 @@ const store = Redux.createStore(immutableReducer);
 ```
 #### [Go to Top](#1-create-a-redux-store)
 <br>
+
+## [15. Use the Spread Operator on Arrays](#redux-15) 
+`...` is a solution from ES6 to help enforce state immutability in Redux. <br>
+For example, `let newArray = [...myArray];`. <br>
+If you are pushing a new value, ` [...myArray, 'new value']` <br>
+
+### Question
+Use the spread operator to return a new copy of state when a to-do is added. <br>
+
+### Answer
+```javascript
+const immutableReducer = (state = ['Do not mutate state!'], action) => {
+  switch(action.type) {
+    case 'ADD_TO_DO':
+      // don't mutate state here or the tests will fail
+      return [...state, action.todo];
+    default:
+      return state;
+  }
+};
+
+const addToDo = (todo) => {
+  return {
+    type: 'ADD_TO_DO',
+    todo
+  }
+}
+
+const store = Redux.createStore(immutableReducer);
+``` 
+#### [Go to Top](#1-create-a-redux-store)
+<br>
+
+## [16. Remove an Item from an Array](#redux-16) 
+Removing items from an array also can be done by `...` and other methods like `slice()` and `concat()`. <br>
+**It's very very useful technique so remember.** <br>
+
+### Question
+The reducer and action creator were modified to remove an item from an array based on the index of the item. Finish writing the reducer so a new state array is returned with the item at the specific index removed. <br>
+
+### Answer
+```javascript
+const immutableReducer = (state = [0,1,2,3,4,5], action) => {
+  switch(action.type) {
+    case 'REMOVE_ITEM':
+      // don't mutate state here or the tests will fail
+      return [...state.slice(0, action.index), 
+              ...state.slice(action.index + 1)];
+    default:
+      return state;
+  }
+};
+
+const removeItem = (index) => {
+  return {
+    type: 'REMOVE_ITEM',
+    index
+  }
+}
+
+const store = Redux.createStore(immutableReducer);
+```
+#### [Go to Top](#1-create-a-redux-store)
+<br>
+
+## [17. Copy an Object with Object.assign](#redux-17)
+To enforce state immutability when the state is an object, It's useful to use `Object.assign()`. It takes a target object and source objects and maps properties from the source objects to the target object. For example, <br>
+`const newObject = Object.assign({}, obj1, obj2);` <br>
+**Warning:** For deep cloning, we need to use other alternatives like `JSON.parse(JSON.stringify(obj1))` because `Object.assign()` copies property values (Shallow copy). <br> 
+What? What does it mean? For example, <br>
+```javascript
+let obj1 = { a: 0 , b: { c: 0}};
+let obj2 = Object.assign({}, obj1);
+console.log(JSON.stringify(obj2)); // { a: 0, b: { c: 0}}
+
+// Changing values doesn't affect others.
+obj2.a = 2;
+console.log(JSON.stringify(obj1)); // { a: 1, b: { c: 0}}
+console.log(JSON.stringify(obj2)); // { a: 2, b: { c: 0}}
+
+// But when it goes deeper, it is affected. It's a shallow copy.
+obj2.b.c = 3;
+console.log(JSON.stringify(obj1)); // { a: 1, b: { c: 3}}
+console.log(JSON.stringify(obj2)); // { a: 2, b: { c: 3}} 
+```
+<br>
+
+### Question
+The Redux state and actions were modified to handle an object for the state. Edit the code to return a new state object for actions with type ONLINE, which set the status property to the string online. Try to use Object.assign() to complete the challenge. <br>
+
+### Answer
+```javascript
+const defaultState = {
+  user: 'CamperBot',
+  status: 'offline',
+  friends: '732,982',
+  community: 'freeCodeCamp'
+};
+
+const immutableReducer = (state = defaultState, action) => {
+  switch(action.type) {
+    case 'ONLINE':
+      // don't mutate state here or the tests will fail
+      return Object.assign({}, state, {status: 'online'});
+    default:
+      return state;
+  }
+};
+
+const wakeUp = () => {
+  return {
+    type: 'ONLINE'
+  }
+};
+
+const store = Redux.createStore(immutableReducer);
+```
+#### [Go to Top](#1-create-a-redux-store)
+<br>
